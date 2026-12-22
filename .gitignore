@@ -1,2 +1,8 @@
 .idea/
 node_modules/
+
+# Never commit or publish local secrets, packed tarballs or coverage output.
+.env
+.env.*
+*.tgz
+coverage/
