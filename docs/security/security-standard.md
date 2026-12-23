@@ -77,6 +77,9 @@ cookie or storage, and has no server side.
 - New packages: check the name for typos of popular packages, maintenance and adoption, and whether it adds an
   install script. Ranges are not loosened on security-relevant tooling; no git-URL or tarball dependencies.
 - The lockfile is committed and CI installs from it with `npm ci`.
+- `overrides` in `package.json` force patched versions of glob, minimatch and parse5 inside Jest's tree. Drop each
+  one once Jest's own ranges include a fixed release; check with `npm ls <name>` and `npm audit`.
+- In-range (non-major) upgrades are applied without asking; major upgrades are proposed first.
 
 ## 6. Reporting
 

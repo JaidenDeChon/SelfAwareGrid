@@ -18,7 +18,7 @@ steps for the owner.
 | F2 | Should fix | No CI: tests never run on PRs and nothing checks `dist/` is the build of `src/` | Fixed in this PR (`ci.yml`) |
 | F3 | Should fix | npm `latest` points at the pre-release `1.0.9-rc.0`, published from commit `3b2b694`, which is not on GitHub | Owner (npm) |
 | F4 | Should fix | No provenance: releases are published by hand, so consumers can't tie a tarball to a commit | Owner (npm trusted publishing) |
-| F5 | Should fix | 40 advisories in dev dependencies (jest 27, jsdom 17, Babel 7.15 trees; 4 critical, 19 high). None ship to consumers | 31 fixed in this PR by in-range upgrades (all critical, high and moderate); 9 low remain and need jest 30 and a newer jsdom |
+| F5 | Should fix | 40 advisories in dev dependencies (jest 27, jsdom 17, Babel 7.15 trees; 4 critical, 19 high). None ship to consumers | Fixed in this PR: in-range upgrades, then Jest 30 and jsdom 31 (owner's yes, Dec 22) with `overrides` for glob, minimatch and parse5 advisories in Jest 30's own tree. `npm audit`: 0 |
 | F6 | Should fix | `main` has no ruleset; private vulnerability reporting is off | Owner (GitHub settings) |
 | F7 | Consider | No `SECURITY.md`, no Dependabot config | Fixed in this PR |
 | F8 | Consider | `package.json` has no `repository` field (npm provenance requires it to match the repo) | Fixed in this PR |

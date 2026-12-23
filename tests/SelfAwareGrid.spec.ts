@@ -30,6 +30,9 @@ function createGridAndChildren () {
         gridElement.appendChild(el);
     }
 
+    // Newer jsdom, like browsers, computes no styles for elements outside the document.
+    document.body.appendChild(gridElement);
+
     gridObject = new SelfAwareGrid(gridElement);
 }
 
