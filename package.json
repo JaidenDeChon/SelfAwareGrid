@@ -4,6 +4,11 @@
   "description": "SelfAwareGrid provides positional awareness for the children of a grid element. This allows for certain behaviors which are not available natively in the browser, such as traversing a grid via keyboard like a spreadsheet, custom styling based on grid-child element positions, etc.",
   "main": "dist/index.js",
   "types": "dist",
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
   "directories": {
     "test": "tests"
   },
@@ -16,20 +21,34 @@
     "self-aware-grid"
   ],
   "author": "Jaiden DeChon",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JaidenDeChon/SelfAwareGrid.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JaidenDeChon/SelfAwareGrid/issues"
+  },
+  "homepage": "https://jaidendechon.github.io/SelfAwareGrid-Demo/",
   "license": "ISC",
   "devDependencies": {
     "@babel/cli": "^7.14.8",
     "@babel/core": "^7.15.0",
     "@babel/preset-env": "^7.15.0",
     "@babel/preset-typescript": "^7.15.0",
-    "@types/jest": "^27.0.1",
+    "@jest/environment-jsdom-abstract": "^30.5.2",
+    "@types/jest": "^30.0.0",
     "@types/resize-observer-browser": "^0.1.6",
-    "babel-jest": "^27.0.6",
-    "jest": "^27.0.6",
-    "jsdom": "^17.0.0",
-    "ts-jest": "^27.0.5",
+    "babel-jest": "^30.5.2",
+    "jest": "^30.5.2",
+    "jsdom": "^31.3.0",
+    "ts-jest": "^29.4.15",
     "ts-node": "^10.2.1",
     "typescript": "^4.3.5"
   },
-  "dependencies": {}
+  "dependencies": {},
+  "overrides": {
+    "glob@>=9": "^14.0.9",
+    "minimatch@>=7": "^11.0.22",
+    "parse5": "^8.1.1"
+  }
 }

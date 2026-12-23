@@ -1,0 +1,55 @@
+name: CI
+
+# Runs the tests, rebuilds the package and checks the committed dist/ is exactly the build of src/, so what gets
+# published to npm can always be traced back to reviewed source. See docs/security/security-standard.md.
+on:
+  pull_request:
+  push:
+    branches: ['main']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      # Lifecycle scripts are skipped so a compromised dev dependency cannot run code at install time.
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      # The committed files use CRLF line endings and the build on Linux writes LF, so line endings are ignored.
+      - name: Check dist/ matches the build
+        run: |
+          if ! git diff --ignore-cr-at-eol --exit-code --stat -- dist; then
+            echo "::error::dist/ is out of date. Run 'npm run build' and commit the result."
+            exit 1
+          fi
+          if [ -n "$(git status --porcelain --untracked-files=all -- dist | grep '^??')" ]; then
+            echo "::error::The build produced files in dist/ that are not committed."
+            exit 1
+          fi
+
+      - name: Check the published file list
+        run: npm pack --dry-run
