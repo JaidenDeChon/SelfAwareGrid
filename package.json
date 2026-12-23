@@ -32,7 +32,7 @@
   "license": "ISC",
   "devDependencies": {
     "@babel/cli": "^7.14.8",
-    "@babel/core": "^7.15.0",
+    "@babel/core": "^8.1.9",
     "@babel/preset-env": "^7.15.0",
     "@babel/preset-typescript": "^7.15.0",
     "@jest/environment-jsdom-abstract": "^30.5.2",
