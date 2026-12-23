@@ -33,7 +33,7 @@
   "devDependencies": {
     "@babel/cli": "^7.14.8",
     "@babel/core": "^7.15.0",
-    "@babel/preset-env": "^7.15.0",
+    "@babel/preset-env": "^8.1.5",
     "@babel/preset-typescript": "^7.15.0",
     "@jest/environment-jsdom-abstract": "^30.5.2",
     "@types/jest": "^30.0.0",
