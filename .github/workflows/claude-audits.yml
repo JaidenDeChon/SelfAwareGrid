@@ -1,4 +1,4 @@
-# Security, design-system and accessibility audits on every PR, reconciled into one result,
+# Security, design-system, accessibility and code-quality audits on every PR, reconciled into one result,
 # run on your Claude subscription.
 # Rules and skills live in JaidenDeChon/PR-audits-and-workflows; change them there, not here.
 name: Claude audits
@@ -19,7 +19,7 @@ jobs:
     secrets: inherit
     # Optional settings (defaults shown in the reusable workflow):
     # with:
-    #   audits: security,design-system,accessibility
+    #   audits: security,design-system,accessibility,code-quality
     #   max_turns: 30
     #   fail_on_blockers: true
     #   reconcile: true
