@@ -45,12 +45,12 @@ cookie or storage, and has no server side.
    doesn't. Never hand-edit `dist/`.
 4. **No install-time code.** No `preinstall`, `install`, `postinstall` or `prepare` script in `package.json`, since
    those run on every consumer's machine.
-5. **Release from a commit that is on GitHub.** Tag the release (`vX.Y.Z`) on `main` and push the tag before or
-   with `npm publish`, so `gitHead` in the registry points at a public commit. Prefer publishing from GitHub Actions
-   with npm trusted publishing, which adds a provenance attestation; until that is set up, publish from a clean
-   checkout of the tag.
-6. **Dist-tags.** `latest` points at the newest stable release. Pre-releases are published with
-   `npm publish --tag next` (or `rc`), never as `latest`.
+5. **Release from a commit that is on GitHub.** Releases are published by `.github/workflows/publish.yml`, which runs
+   when a GitHub release is published, never on a merge. It refuses a tag that isn't `v` plus the version in
+   `package.json`, or a commit that isn't on `main`, and it uses npm trusted publishing, which adds a provenance
+   attestation. Don't run `npm publish` by hand. The steps are in [Releasing](../releasing.md).
+6. **Dist-tags.** `latest` points at the newest stable release. Pre-releases go out as `next`, never as `latest`;
+   `publish.yml` picks the tag from the version number.
 7. **npm account.** Two-factor authentication is on for the account and required for publishing; no long-lived npm
    automation tokens are stored in GitHub secrets once trusted publishing is in place.
 

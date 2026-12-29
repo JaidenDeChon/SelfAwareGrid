@@ -1,0 +1,117 @@
+name: Publish
+
+# Publishes the package to npm and GitHub Packages when a GitHub release is published. Merging to main publishes
+# nothing. How to cut a release: docs/releasing.md. The rules this follows: docs/security/security-standard.md.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+# One release at a time, and never stop one halfway through publishing.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+env:
+  # Trusted publishing needs npm 11.5.1 or newer, which Node 24 includes.
+  NODE_VERSION: '24'
+  # GitHub Packages only accepts names scoped to the repository's owner, in lower case.
+  GITHUB_PACKAGES_NAME: '@jaidendechon/self-aware-grid'
+
+jobs:
+  check-release:
+    runs-on: ubuntu-latest
+    outputs:
+      tag-option: ${{ steps.dist-tag.outputs.tag-option }}
+    steps:
+      # The full history is needed to tell whether the tagged commit is on main.
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the release tag matches package.json and is on main
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          expected_tag="v$(jq -r .version package.json)"
+          if [ "$RELEASE_TAG" != "$expected_tag" ]; then
+            echo "::error::The release tag is $RELEASE_TAG but package.json says $expected_tag."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::$RELEASE_TAG is not on main. Only reviewed commits are published."
+            exit 1
+          fi
+
+      # Stable releases pass no tag: npm then uses "latest", and refuses if a newer version is already out.
+      - name: Keep pre-releases off the latest tag
+        id: dist-tag
+        run: |
+          case "$(jq -r .version package.json)" in
+            *-*) echo "tag-option=--tag next" >> "$GITHUB_OUTPUT" ;;
+            *) echo "tag-option=" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+  test:
+    needs: check-release
+    uses: ./.github/workflows/ci.yml
+
+  # Neither publishing job installs dependencies, so no third-party package code runs next to the publishing
+  # credentials. They ship the committed dist/, which the test job has just checked is the build of src/.
+  npm:
+    needs: [check-release, test]
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/self-aware-grid
+    permissions:
+      contents: read
+      # Lets npm verify this workflow through trusted publishing, so there is no npm token to store or leak.
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+
+      - name: Publish to npm
+        run: npm publish --ignore-scripts ${{ needs.check-release.outputs.tag-option }}
+
+  # Runs after npm so that a release npm turned away never appears only on GitHub Packages.
+  github-packages:
+    needs: [check-release, npm]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          registry-url: 'https://npm.pkg.github.com'
+          package-manager-cache: false
+
+      - name: Use the scoped name
+        run: npm pkg set "name=$GITHUB_PACKAGES_NAME"
+
+      - name: Publish to GitHub Packages
+        run: npm publish --ignore-scripts ${{ needs.check-release.outputs.tag-option }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
