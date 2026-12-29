@@ -345,4 +345,4 @@ class SelfAwareGrid {
     }
 }
 exports.default = SelfAwareGrid;
-//# sourceMappingURL=SelfAwareGrid.js.map
+//# sourceMappingURL=SelfAwareGrid.js.map

@@ -214,4 +214,4 @@ export default class SelfAwareGrid {
      */
     destroy(): void;
 }
-//# sourceMappingURL=SelfAwareGrid.d.ts.map
+//# sourceMappingURL=SelfAwareGrid.d.ts.map
