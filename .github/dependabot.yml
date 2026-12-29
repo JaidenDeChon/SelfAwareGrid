@@ -18,3 +18,6 @@ updates:
       dev-dependencies:
         dependency-type: development
         update-types: ['minor', 'patch']
+      # The Babel packages only install together: each preset needs the same @babel/core major.
+      babel:
+        patterns: ['@babel/*']
