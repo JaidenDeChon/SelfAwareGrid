@@ -8,4 +8,4 @@ var GridPositionsEnum_1 = require("./GridPositionsEnum");
 Object.defineProperty(exports, "GridPositionsEnum", { enumerable: true, get: function () { return __importDefault(GridPositionsEnum_1).default; } });
 var SelfAwareGrid_1 = require("./SelfAwareGrid");
 Object.defineProperty(exports, "default", { enumerable: true, get: function () { return __importDefault(SelfAwareGrid_1).default; } });
-//# sourceMappingURL=index.js.map
+//# sourceMappingURL=index.js.map

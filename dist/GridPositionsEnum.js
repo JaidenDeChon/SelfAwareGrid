@@ -13,4 +13,4 @@ var GridPositionsEnum;
     GridPositionsEnum["RIGHT_COLUMN"] = "RIGHT_COLUMN";
 })(GridPositionsEnum || (GridPositionsEnum = {}));
 exports.default = GridPositionsEnum;
-//# sourceMappingURL=GridPositionsEnum.js.map
+//# sourceMappingURL=GridPositionsEnum.js.map

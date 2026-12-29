@@ -10,4 +10,4 @@ declare enum GridPositionsEnum {
     RIGHT_COLUMN = "RIGHT_COLUMN"
 }
 export default GridPositionsEnum;
-//# sourceMappingURL=GridPositionsEnum.d.ts.map
+//# sourceMappingURL=GridPositionsEnum.d.ts.map
